@@ -30,6 +30,7 @@
   --wrap:1320px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{
   background:
@@ -440,12 +441,20 @@ textarea{resize:vertical}
     var d = new Date(ts), n = new Date();
     return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
   }
+  function ar(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return many;
+  }
   function ago(ts) {
     var mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
-    if (mins < 60) return 'من ' + mins + ' دقيقة';
+    if (mins < 2) return 'الآن';
+    if (mins < 60) return 'من ' + ar(mins, 'دقيقة', 'دقيقتين', mins + ' دقايق', mins + ' دقيقة');
     var h = Math.round(mins / 60);
-    if (h < 24) return 'من ' + h + ' ساعة';
-    return 'من ' + Math.round(h / 24) + ' يوم';
+    if (h < 24) return 'من ' + ar(h, 'ساعة', 'ساعتين', h + ' ساعات', h + ' ساعة');
+    var d = Math.round(h / 24);
+    return 'من ' + ar(d, 'يوم', 'يومين', d + ' أيام', d + ' يوم');
   }
   function timeOf(ts) {
     var d = new Date(ts);
